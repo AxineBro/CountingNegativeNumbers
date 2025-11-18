@@ -72,6 +72,10 @@ namespace CustomLinkedList
                     Console.WriteLine($"{pair.Key}: {pair.Value}");
                 }
 
+                Console.WriteLine("=== Дополнительно ===\n");
+
+                Console.WriteLine($"Среднее значение списка: {AverageValue(list)}");
+
                 Console.WriteLine("=== Обработка завершена ===\n");
             }
             catch (FileNotFoundException)
@@ -92,7 +96,6 @@ namespace CustomLinkedList
         /// <returns>Словарь, сопоставляющий каждое число со строкой статистики.</returns>
         private Dictionary<double, string> ComputeNegativeStatistics(LinkedList list)
         {
-            // Создание отдельного списка отрицательных для отслеживания оставшихся
             var negativeList = new LinkedList();
             int negativeCount = 0;
             foreach (var number in list)
@@ -119,6 +122,23 @@ namespace CustomLinkedList
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Вычисляет среднее значение элементов списка.
+        /// </summary>
+        /// <param name="list">Связный список чисел.</param>
+        /// <returns>Среднее значение элемента.</returns>
+        private double AverageValue(LinkedList list) 
+        { 
+            double sum = 0;
+
+            foreach (var number in list)
+            {
+                sum += number;
+            }
+
+            return sum / list.Count;
         }
     }
 }
